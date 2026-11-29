@@ -1,4 +1,4 @@
-# Spectra CC website (Next.js on Cloudflare Workers and D1)
+# Spectra CC website (Next.js on Cloudflare Workers and D1) - New version
 
 Rebuild of the static vanilla-JS site as a full-stack app with an admin panel. The design is the original design (same CSS, same markup, same interactions); what changed is how content is stored, edited and delivered.
 

@@ -14,7 +14,7 @@
     // Public values only. Secrets (AUTH_SECRET, AUTH_PEPPER, TURNSTILE_SECRET, RESEND_API_KEY) are set with `wrangler secret put`, never here.
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGXOYe1sX0A_t8mS", // from the Turnstile widget; empty = the login form shows "not configured" and nobody can sign in
     "SITE_URL": "https://spectracc.sbs", // canonical base and password-reset link origin
-    "EMAIL_FROM": "Spectra CC <noreply@spectracc.sbs>" // must be a verified sender domain in Resend
+    "EMAIL_FROM": "Spectra CC <mail@spectracc.sbs>" // must be a verified sender domain in Resend
   },
   "d1_databases": [
     {

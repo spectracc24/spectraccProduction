@@ -1,0 +1,1 @@
+export default function AdminLoading(){return <div className="adm-loading" role="status" aria-live="polite"><span className="adm-spinner"/><div><b>Loading workspace</b><small>Preparing your content and settings…</small></div><div className="adm-skeleton-grid"><i/><i/><i/></div><div className="adm-skeleton-line"/><div className="adm-skeleton-line short"/></div>}

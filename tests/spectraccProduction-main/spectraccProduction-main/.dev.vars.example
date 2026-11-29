@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local development (never commit .dev.vars). In production set these with `wrangler secret put <NAME>`.
+AUTH_SECRET=change-me-long-random-string      # encrypts TOTP secrets, keys IP hashing. Use: openssl rand -base64 48
+AUTH_PEPPER=change-me-another-long-random     # mixed into password hashes.            Use: openssl rand -base64 48
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA   # Cloudflare's always-pass TEST secret; use the real one in production
+TURNSTILE_SITE_KEY=1x00000000000000000000AA            # Cloudflare's always-pass TEST site key; use the real one in production
+
+RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx   # Resend API key (local development only)

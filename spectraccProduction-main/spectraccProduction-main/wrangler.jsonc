@@ -1,0 +1,45 @@
+{
+  "name": "spectracc-fullstack",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-25",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    // Public values only. Secrets (AUTH_SECRET, AUTH_PEPPER, TURNSTILE_SECRET, RESEND_API_KEY) are set with `wrangler secret put`, never here.
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGXOYe1sX0A_t8mS", // from the Turnstile widget; empty = the login form shows "not configured" and nobody can sign in
+    "SITE_URL": "https://spectracc.sbs", // canonical base and password-reset link origin
+    "EMAIL_FROM": "reset@spectracc.sbs" // must be a verified sender domain in Resend
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "spectracc",
+      "database_id": "4d8d92e0-1846-492b-b71b-634d1e84500b",
+      "migrations_dir": "migrations"
+    }
+  ],
+    // ...
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true,
+      "persist": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true
+    },
+    "issue_detection": {
+      "enabled": true
+    }
+  }
+  // ...
+}

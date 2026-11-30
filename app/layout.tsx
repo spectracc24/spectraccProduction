@@ -23,7 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap" />
         <script dangerouslySetInnerHTML={{ __html: THEME }} />
         <script dangerouslySetInnerHTML={{ __html: LEGACY_HASH_SCRIPT }} />
-        <style>{`#boot{position:fixed;inset:0;z-index:999;background:#17324D}html.booting{overflow:hidden}`}</style>
+        <style>{`#boot{position:fixed;inset:0;z-index:999;background:#17324D}html.booting{overflow:auto}`}</style>
         <noscript><style>{`#boot{display:none!important}html.booting{overflow:auto}`}</style></noscript>
       </head>
       <body>

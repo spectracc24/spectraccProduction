@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { api } from './api';
+import { api, revealFirstError } from './api';
 import { Field, StringList, TagsInput, ImageField } from './fields';
 
 export type MemberData = { id?: number; grp: 'management' | 'expert'; name: string; role: string; bio: string; photo_key: string | null; education: string[]; experience: string[]; tags: string[]; email: string; linkedin: string; website: string; orcid: string; scholar: string; researchgate: string; discipline_ids: number[]; publish_state: 'draft' | 'published' };
@@ -15,7 +15,7 @@ export function MemberForm({ initial, disciplines }: { initial: MemberData; disc
     const body = { ...d, publish_state: state }; delete (body as { id?: number }).id;
     const r = d.id ? await api(`/api/admin/team/${d.id}`, 'PUT', body) : await api<{ id: number }>('/api/admin/team', 'POST', body);
     setBusy(false);
-    if (!r.ok) { setErr({ error: r.data.error || 'Could not save.', field: r.data.field }); return; }
+    if (!r.ok) { setErr({ error: r.data.error || 'Could not save.', field: r.data.field }); revealFirstError(); return; }
     setD({ ...d, publish_state: state }); setSaved(true);
     if (!d.id) router.replace(`/admin/team/${(r.data as { id: number }).id}`);
   }

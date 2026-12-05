@@ -1,4 +1,3 @@
-import Link from 'next/link';
 export function Mark() {
   return (<svg viewBox="-210 -210 420 420" className="mk" aria-hidden="true" fill="none" strokeWidth={32} strokeLinecap="round">
     <path d="M-90.5 -165.9A189 189 0 1 0 163.8 -94.2" style={{ stroke: 'var(--lg-o)' }} />
@@ -8,5 +7,5 @@ export function Mark() {
   </svg>);
 }
 export function Logo({ rev = false }: { rev?: boolean }) {
-  return (<Link className={`logo${rev ? ' rev' : ''}`} href="/" aria-label="Spectra CC, home"><Mark /><span className="wm"><b>Spectra CC</b><i>Citra Cendekia</i></span></Link>);
+  return (<a className={`logo${rev ? ' rev' : ''}`} href="/" aria-label="Spectra CC, home"><Mark /><span className="wm"><b>Spectra CC</b><i>Citra Cendekia</i></span></a>);
 }

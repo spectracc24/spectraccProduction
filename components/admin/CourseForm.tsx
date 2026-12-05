@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { api, revealFirstError } from './api';
+import { api } from './api';
 import { Field, StringList, ImageField } from './fields';
 export type CourseData = { id?: number; slug: string; title: string; category: string; access_type: 'free' | 'paid'; format: string; level: string; duration: string; summary: string; description: string; learning_outcomes: string[]; audience: string; provider: string; price: string; visitors_manual: number; buyers_manual: number; access_url: string; image_key: string | null; publish_state: 'draft' | 'published' };
 
@@ -13,7 +13,7 @@ export function CourseForm({ initial, categories }: { initial: CourseData; categ
     setBusy(true); setErr({}); setSaved(false);
     const body = { ...d, publish_state: state } as Partial<CourseData>; delete body.id;
     const r = d.id ? await api(`/api/admin/courses/${d.id}`, 'PUT', body) : await api<{ id: number; slug: string }>('/api/admin/courses', 'POST', body);
-    setBusy(false); if (!r.ok) { setErr({ error: r.data.error || 'Could not save.', field: r.data.field }); revealFirstError(); return; }
+    setBusy(false); if (!r.ok) { setErr({ error: r.data.error || 'Could not save.', field: r.data.field }); return; }
     setD({ ...d, publish_state: state, slug: (r.data as { slug?: string }).slug || d.slug }); setSaved(true);
     if (!d.id) router.replace(`/admin/courses/${(r.data as { id: number }).id}`);
   }

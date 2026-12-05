@@ -1,0 +1,1 @@
+export default function SiteLoading(){return <main className="site-loading" role="status" aria-live="polite"><span className="site-loading-mark">S</span><span>Loading page…</span><div className="site-loading-track"><i/></div></main>}

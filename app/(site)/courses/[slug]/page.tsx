@@ -5,7 +5,6 @@ import { getCourse } from '@/lib/db';
 import { gate, pageLive } from '@/lib/guard';
 import { paras } from '@/lib/format';
 import { Icon } from '@/components/Icon';
-import { CourseHead } from '@/components/CourseHead';
 export const dynamic = 'force-dynamic';
 type P = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
@@ -19,7 +18,7 @@ export default async function CourseDetail({ params }: P) {
   if (!c) notFound();
   const paid = c.access_type === 'paid', n = (paid ? c.buyers_manual : c.visitors_manual) || 0;
   const row = (label: string, v?: string | null) => v ? <div className="course-info-row"><span>{label}</span><b>{v}</b></div> : null;
-  return (<main className="view"><CourseHead /><section className="sec"><div className="wrap">
+  return (<main className="view"><section className="sec"><div className="wrap">
     <Link className="course-back" href="/courses"><Icon n="arrow" /> Back to Course Library</Link>
     <div className="course-detail-layout"><article className="course-detail-main">
       <div className="course-detail-media">{c.image ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={c.image} alt={c.title} loading="lazy" decoding="async" /> : <div className="course-placeholder detail-placeholder"><span>COURSE IMAGE</span><small>Image area</small></div>}</div>

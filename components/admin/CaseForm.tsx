@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { api, revealFirstError } from './api';
+import { api } from './api';
 import { Field, StringList, TagsInput, ImageField } from './fields';
 import { BlockEditor, type Blk } from './BlockEditor';
 import { FilesEditor, LinksEditor, FeatureField, type FileRow, type LinkRow, type FeatureData } from './Resources';
@@ -17,7 +17,7 @@ export function CaseForm({ initial, pillars }: { initial: CaseData; pillars: str
     setBusy(true); setErr({}); setSaved(false);
     const body = { ...d, publish_state: state } as Partial<CaseData>; delete body.id;
     const r = d.id ? await api(`/api/admin/cases/${d.id}`, 'PUT', body) : await api<{ id: number; slug: string }>('/api/admin/cases', 'POST', body);
-    setBusy(false); if (!r.ok) { setErr({ error: r.data.error || 'Could not save.', field: r.data.field }); revealFirstError(); return; }
+    setBusy(false); if (!r.ok) { setErr({ error: r.data.error || 'Could not save.', field: r.data.field }); return; }
     setD({ ...d, publish_state: state, slug: (r.data as { slug?: string }).slug || d.slug }); setSaved(true);
     if (!d.id) router.replace(`/admin/cases/${(r.data as { id: number }).id}`);
   }

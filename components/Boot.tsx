@@ -1,28 +1,15 @@
 'use client';
 import { useEffect, useState } from 'react';
-// First-load screen. Same markup and timing logic as the old site: it stays at least 700 ms (counted from the start of the
-// navigation, not from hydration), waits for fonts and the window load (never more than a few seconds), then fades out.
-const MIN_MS = 700, FADE_MS = 420;
-const LABELS: Record<string, string> = { '/': 'home', '/about': 'about us', '/team': 'our team', '/case-studies': 'case studies', '/projects': 'projects', '/publications': 'publications', '/courses': 'course library', '/contact': 'contact', '/find-us': 'contact' };
+// Loading screen: same markup and classes as the old site. Shown briefly, then fades out.
+const BOOT_MIN_MS = 700;
 export function Boot() {
-  const [out, setOut] = useState(false), [gone, setGone] = useState(false), [fill, setFill] = useState<number | null>(null), [txt, setTxt] = useState('Loading…');
+  const [out, setOut] = useState(false), [gone, setGone] = useState(false), [fill, setFill] = useState(18);
   useEffect(() => {
     const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const label = LABELS[location.pathname] || (location.pathname.split('/')[1] || 'page').replace(/-/g, ' ');
-    setFill(30); setTxt('Preparing the page…');
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    timers.push(setTimeout(() => { setFill(55); setTxt(`Loading ${label}…`); }, 140));
-    const fonts = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 3500))]) : Promise.resolve();
-    const loaded = document.readyState === 'complete' ? Promise.resolve() : Promise.race([new Promise<void>(r => window.addEventListener('load', () => r(), { once: true })), new Promise(r => setTimeout(r, 5000))]);
-    Promise.all([fonts, loaded]).then(() => {
-      setFill(85); setTxt('Almost ready…');
-      const wait = Math.max(0, MIN_MS - performance.now());
-      timers.push(setTimeout(() => {
-        setFill(100); setTxt('Ready'); setOut(true);
-        timers.push(setTimeout(() => { setGone(true); document.documentElement.classList.remove('booting'); }, rm ? 0 : FADE_MS));
-      }, wait));
-    });
-    return () => timers.forEach(clearTimeout);
+    setFill(100);
+    const t1 = setTimeout(() => setOut(true), BOOT_MIN_MS);
+    const t2 = setTimeout(() => { setGone(true); document.documentElement.classList.remove('booting'); }, BOOT_MIN_MS + (rm ? 0 : 420));
+    return () => { clearTimeout(t1); clearTimeout(t2); };
   }, []);
   if (gone) return null;
   return (
@@ -35,8 +22,8 @@ export function Boot() {
           <circle r="19" fill="#fff" stroke="none" />
         </svg>
         <p className="boot-t">Spectra CC</p>
-        <p className="boot-s">{txt}</p>
-        <div className="boot-bar" aria-hidden="true"><i style={fill === null ? undefined : { width: fill + '%' }} /></div>
+        <p className="boot-s">{fill === 100 ? 'Ready' : 'Loading…'}</p>
+        <div className="boot-bar" aria-hidden="true"><i style={{ width: fill + '%' }} /></div>
       </div>
     </div>
   );

@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { Icon } from './Icon';
+import { Stars } from './Stars';
 import type { Course } from '@/lib/db';
 
 function Card({ c }: { c: Course }) {
@@ -12,7 +13,9 @@ function Card({ c }: { c: Course }) {
       {c.image ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={c.image} alt={c.title} loading="lazy" /> : <div className="course-placeholder"><span>COURSE IMAGE</span><small>Image area</small></div>}
       <span className={`course-access ${paid ? 'paid' : 'free'}`}>{paid ? 'Paid' : 'Free'}</span></div>
     <div className="course-card-body"><div className="course-card-meta"><span>{c.category || 'Learning'}</span><span>{c.format || 'Course'}</span></div>
-      <h3>{c.title}</h3><p>{c.summary || ''}</p>
+      <h3>{c.title}</h3>
+      {!!c.rating_count && <div className="rv-card-rating"><Stars value={c.rating_avg || 0} /><b>{(c.rating_avg || 0).toFixed(1)}</b><span>({c.rating_count})</span></div>}
+      <p>{c.summary || ''}</p>
       <div className="course-card-foot"><span>{count}</span><span className="course-open">View course <Icon n="arrow" /></span></div></div>
   </Link>);
 }

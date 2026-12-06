@@ -3792,3 +3792,48 @@ input, select, textarea { transition: border-color .2s ease, box-shadow .2s ease
 
 /* Long admin forms: keep the last fields clear of the sticky Save/Publish bar when focused or scrolled into view. */
 html:has(.adm-shell){scroll-padding-bottom:96px}
+
+/* ---------- Course ratings & reviews ---------- */
+.rv-stars{position:relative;display:inline-block;line-height:1;font-size:18px;letter-spacing:2px;white-space:nowrap;vertical-align:middle}
+.rv-stars-bg{color:var(--line)}
+.rv-stars-fg{position:absolute;left:0;top:0;overflow:hidden;color:#E0A100}
+.rv-inline{display:inline-flex;align-items:center;gap:8px;margin:4px 0 12px;color:var(--ink);text-decoration:none;font:600 15px var(--bf)}
+.rv-inline>span:last-child{color:var(--muted);font-weight:400}.rv-inline:hover b{text-decoration:underline}
+.rv-card-rating{display:flex;align-items:center;gap:6px;margin:2px 0 8px;font:600 14px var(--bf);color:var(--ink)}
+.rv-card-rating .rv-stars{font-size:15px;letter-spacing:1px}.rv-card-rating>span:last-child{color:var(--muted);font-weight:400}
+.rv-sum{display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin:8px 0 20px}
+.rv-avg{display:grid;gap:4px;justify-items:start}
+.rv-avg>b{font:800 44px/1 var(--hf);color:var(--head)}.rv-avg>span:last-child{color:var(--muted);font-size:14px}
+.rv-dist{list-style:none;margin:0;padding:0;display:grid;gap:6px;flex:1;min-width:220px;max-width:420px}
+.rv-dist li{display:grid;grid-template-columns:34px 1fr 28px;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.rv-dist li>span:last-child{text-align:right}
+.rv-bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}.rv-bar i{display:block;height:100%;background:#E0A100;border-radius:99px}
+.rv-panel{display:grid;gap:14px;padding:22px;margin:8px 0 24px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.rv-panel h3{margin:0;font:800 20px var(--hf);color:var(--head)}.rv-panel form{display:grid;gap:14px}
+.rv-hint{margin:0;color:var(--muted);font-size:14px}
+.rv-f{display:grid;gap:6px;font:600 14px var(--bf);color:var(--ink)}.rv-f small{font-weight:400;color:var(--muted)}
+.rv-f input,.rv-f textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:400 16px var(--bf)}
+.rv-f textarea{resize:vertical;min-height:100px}
+.rv-f input:focus-visible,.rv-f textarea:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.rv-code{font:700 28px ui-monospace,Menlo,Consolas,monospace!important;letter-spacing:.4em;text-align:center;max-width:260px}
+.rv-count{justify-self:end}
+.rv-ts{min-height:65px}
+.rv-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.rv-who{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.rv-who b{color:var(--ink)}
+.rv-link{background:none;border:0;padding:0;color:var(--teal-text);font:600 14px var(--bf);cursor:pointer;text-decoration:underline}
+.rv-pick{border:0;margin:0;padding:0;display:grid;gap:6px}.rv-pick legend{font:600 14px var(--bf);padding:0;margin-bottom:6px;color:var(--ink)}
+.rv-pick-row{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.rv-pick-row label{position:relative;cursor:pointer;font-size:34px;line-height:1;padding:2px 3px;color:var(--line);border-radius:8px}
+.rv-pick-row label.on{color:#E0A100}
+.rv-pick-row input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.rv-pick-row label:focus-within{outline:2px solid var(--teal);outline-offset:1px}
+.rv-pick-text{margin-left:12px;font:600 14px var(--bf);color:var(--muted)}
+.rv-err{color:#B42318;font:500 14px var(--bf);margin:0}.rv-ok{color:#1F6B43;font:600 14px var(--bf);margin:0}
+:root[data-theme="dark"] .rv-err{color:#FDA29B}:root[data-theme="dark"] .rv-ok{color:#75D79B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rv-err{color:#FDA29B}:root:not([data-theme="light"]) .rv-ok{color:#75D79B}}
+.rv-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.rv-list li{padding:16px 0;border-top:1px solid var(--line)}
+.rv-item-h{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.rv-item-h b{color:var(--head)}.rv-item-h .rv-stars{font-size:15px;letter-spacing:1px}
+.rv-item-h time{color:var(--muted);font-size:13px}
+.rv-list p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}

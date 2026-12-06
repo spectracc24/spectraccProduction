@@ -134,18 +134,36 @@ export async function getPublication(slug: string) {
 }
 
 /* ---------- Courses ---------- */
-export type CourseRow = { slug: string; title: string; category: string; access_type: 'free' | 'paid'; format: string | null; level: string | null; duration: string | null; summary: string | null; description: string | null; learning_outcomes: string; audience: string | null; provider: string | null; price: string | null; visitors_manual: number; buyers_manual: number; access_url: string | null; image_key: string | null };
+export type CourseRow = { id: number; rating_count?: number; rating_avg?: number | null; slug: string; title: string; category: string; access_type: 'free' | 'paid'; format: string | null; level: string | null; duration: string | null; summary: string | null; description: string | null; learning_outcomes: string; audience: string | null; provider: string | null; price: string | null; visitors_manual: number; buyers_manual: number; access_url: string | null; image_key: string | null };
 export type Course = Omit<CourseRow, 'learning_outcomes' | 'image_key'> & { learning_outcomes: string[]; image: string | null };
 const course = (c: CourseRow): Course => ({ ...c, learning_outcomes: parseJson<string[]>(c.learning_outcomes, []), image: mediaUrl(c.image_key) });
 export async function listCourses(): Promise<Course[]> {
   const d = await db();
-  const r = await d.prepare("SELECT * FROM courses WHERE publish_state='published' ORDER BY sort_order").all<CourseRow>();
+  const r = await d.prepare("SELECT c.*, COALESCE(v.n,0) AS rating_count, v.avg AS rating_avg FROM courses c LEFT JOIN (SELECT course_id, COUNT(*) AS n, AVG(rating) AS avg FROM course_reviews WHERE status='published' GROUP BY course_id) v ON v.course_id=c.id WHERE c.publish_state='published' ORDER BY c.sort_order").all<CourseRow>();
   return r.results.map(course);
 }
 export async function getCourse(slug: string): Promise<Course | null> {
   const d = await db();
   const c = await d.prepare("SELECT * FROM courses WHERE slug=? AND publish_state='published'").bind(slug).first<CourseRow>();
   return c ? course(c) : null;
+}
+
+/* ---------- Course reviews (ratings + comments) ---------- */
+export type ReviewSummary = { count: number; avg: number; dist: [number, number, number, number, number] }; // dist[0] = number of 1-star ... dist[4] = 5-star
+export type PublicReview = { id: number; name: string; rating: number; comment: string | null; created_at: string; updated_at: string };
+export type OwnReview = { rating: number; comment: string | null; name: string; status: 'published' | 'hidden' };
+const REVIEW_LIST_LIMIT = 50;
+export async function getCourseReviews(courseId: number, reviewerId?: number) {
+  const d = await db();
+  const [dist, list, own] = await d.batch([
+    d.prepare("SELECT rating, COUNT(*) AS n FROM course_reviews WHERE course_id=? AND status='published' GROUP BY rating").bind(courseId),
+    d.prepare("SELECT id, display_name AS name, rating, comment, created_at, updated_at FROM course_reviews WHERE course_id=? AND status='published' ORDER BY created_at DESC, id DESC LIMIT ?").bind(courseId, REVIEW_LIST_LIMIT),
+    d.prepare('SELECT rating, comment, display_name AS name, status FROM course_reviews WHERE course_id=? AND reviewer_id=?').bind(courseId, reviewerId ?? 0)
+  ]);
+  const buckets: [number, number, number, number, number] = [0, 0, 0, 0, 0];
+  for (const r of dist.results as { rating: number; n: number }[]) if (r.rating >= 1 && r.rating <= 5) buckets[r.rating - 1] = r.n;
+  const count = buckets.reduce((a, b) => a + b, 0), avg = count ? buckets.reduce((a, n, i) => a + n * (i + 1), 0) / count : 0;
+  return { summary: { count, avg, dist: buckets } as ReviewSummary, reviews: list.results as PublicReview[], own: (own.results[0] as OwnReview | undefined) ?? null };
 }
 
 export { fmtDate };
